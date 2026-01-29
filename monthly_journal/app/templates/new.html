@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>作成</h2>
+<form method="POST">
+    <label> <input type="number" name="year" value="{{ year }}"></label><br>
+    <label> <input type="number" name="month" value="{{ month }}"></label><br>
+    <label>
+        <textarea name="content" rows="10" style="width:100%;"></textarea>
+    </label><br>
+    <button type="submit">保存</button>
+</form>
+{% endblock %}

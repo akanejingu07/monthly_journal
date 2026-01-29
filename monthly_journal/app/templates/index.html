@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<ul>
+    {% for e in entries %}
+    <li>
+        <strong>{{ e.year }}年{{ e.month }}月</strong><br>
+         {{ e.content or '素敵な月になりますように' }}<br>
+        <a href="{{ url_for('main.edit', id=e.id) }}"><button type="submit">編集</button></a>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

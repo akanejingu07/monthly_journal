@@ -1,0 +1,131 @@
+/* 共通 */
+body {
+  font-family: sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #f1ede5;
+}
+
+header h1 {
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+.box {
+  background-color: #fffdfc;
+  padding: 16px 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  border-radius: 12px;
+}
+
+nav a {
+  margin-right: 15px;
+  text-decoration: none;
+  color: #cca05e;
+  float: right;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.clearfix:before, .clearfix:after {
+  content: "";
+  display: table;
+  }
+  .clearfix:after{
+  clear: both;
+  }
+  /* For IE 6/7 (trigger hasLayout) */
+  .clearfix{
+  zoom: 1;
+  }
+
+.flash-messages {
+  color: red;
+  list-style: none;
+  padding-left: 0;
+}
+
+/* カード風デザイン */
+ul {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+li {
+  background-color: #fffdfc;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  flex: 1 1 calc(100% - 40px); /* スマホ時は1列 */
+  box-sizing: border-box;
+  word-wrap: break-word;
+}
+
+li strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+li em {
+  font-style: normal;
+  color: #555;
+}
+
+li a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #cca05e;
+  text-decoration: none;
+}
+
+li a:hover {
+  text-decoration: underline;
+}
+
+/* フォーム */
+input, textarea {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  background-color: #cca05e;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #cca05e;
+}
+
+/* レスポンシブ */
+@media (min-width: 600px) {
+  li {
+      flex: 1 1 calc(50% - 20px); /* タブレット・PCは2列表示 */
+  }
+}
+
+@media (min-width: 900px) {
+  li {
+      flex: 1 1 calc(33.333% - 20px); /* 大画面は3列表示 */
+  }
+}
