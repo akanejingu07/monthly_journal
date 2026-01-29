@@ -4,11 +4,19 @@ import os
 
 db = SQLAlchemy()
 
-from flask import Flask
-
 def create_app():
     app = Flask(__name__)
-    return app
 
-from .routes import bp
-app.register_blueprint(bp)
+    app.config["SECRET_KEY"] = "dev"
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///journal.db"
+    app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+    db.init_app(app)
+
+    from .routes import bp
+    app.register_blueprint(bp)
+
+    with app.app_context():
+        db.create_all()
+
+    return app
